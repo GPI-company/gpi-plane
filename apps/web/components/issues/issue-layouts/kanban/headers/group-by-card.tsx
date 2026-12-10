@@ -10,7 +10,7 @@ import { useParams } from "next/navigation";
 // icons
 import { AddOutline, ArrowCollapseOutline, ArrowExpandOutline, CircleOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
-import type { TIssue, ISearchIssueResponse, TIssueKanbanFilters, TIssueGroupByOptions } from "@plane/types";
+import type { IState, TIssue, ISearchIssueResponse, TIssueKanbanFilters, TIssueGroupByOptions } from "@plane/types";
 import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 // ui
@@ -22,6 +22,8 @@ import { CreateUpdateIssueModal } from "@/components/issues/issue-modal/modal";
 // constants
 import { useIssueStoreType } from "@/hooks/use-issue-layout-store";
 import { CreateUpdateEpicModal } from "@/components/epic-modal";
+// GPI: column rename / menu on the board
+import { BoardColumnMenu, BoardColumnTitle } from "@/components/gpi/board-columns/column-controls";
 
 interface IHeaderGroupByCard {
   sub_group_by: TIssueGroupByOptions | undefined;
@@ -36,6 +38,8 @@ interface IHeaderGroupByCard {
   disableIssueCreation?: boolean;
   addIssuesToView?: (issueIds: string[]) => Promise<TIssue>;
   isEpic?: boolean;
+  /** GPI: the column's state when the current user manages columns on this board. */
+  boardColumnState?: IState;
 }
 
 export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHeaderGroupByCard) {
@@ -51,6 +55,7 @@ export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHea
     disableIssueCreation,
     addIssuesToView,
     isEpic = false,
+    boardColumnState,
   } = props;
   // plane hooks
   const { t } = useTranslation();
@@ -58,6 +63,7 @@ export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHea
   // states
   const [isOpen, setIsOpen] = React.useState(false);
   const [openExistingIssueListModal, setOpenExistingIssueListModal] = React.useState(false);
+  const [isRenaming, setIsRenaming] = React.useState(false);
   // hooks
   const storeType = useIssueStoreType();
   // router
@@ -135,11 +141,17 @@ export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHea
         </div>
 
         <div className="relative flex w-full flex-row items-baseline gap-1 overflow-hidden">
-          <div className="line-clamp-1 inline-block truncate overflow-hidden text-body-sm-medium text-primary">
-            {title}
-          </div>
-          <div className="flex-shrink-0 pl-2 text-body-xs-medium text-tertiary">{count || 0}</div>
+          {boardColumnState ? (
+            <BoardColumnTitle state={boardColumnState} isEditing={isRenaming} onEditEnd={() => setIsRenaming(false)} />
+          ) : (
+            <div className="line-clamp-1 inline-block truncate overflow-hidden text-body-sm-medium text-primary">
+              {title}
+            </div>
+          )}
+          {!isRenaming && <div className="flex-shrink-0 pl-2 text-body-xs-medium text-tertiary">{count || 0}</div>}
         </div>
+
+        {boardColumnState && <BoardColumnMenu state={boardColumnState} onRename={() => setIsRenaming(true)} />}
 
         <IconButton
           variant="ghost"

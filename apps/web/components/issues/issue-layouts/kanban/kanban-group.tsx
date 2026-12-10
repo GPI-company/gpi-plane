@@ -8,6 +8,8 @@ import type { MutableRefObject } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
 import { dropTargetForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
+// GPI: board column drags are not issue drops
+import { isColumnDragData } from "@/components/gpi/board-columns/helpers";
 import { autoScrollForElements } from "@atlaskit/pragmatic-drag-and-drop-auto-scroll/element";
 import { observer } from "mobx-react";
 // plane constants
@@ -135,6 +137,7 @@ export const KanbanGroup = observer(function KanbanGroup(props: IKanbanGroup) {
     return combine(
       dropTargetForElements({
         element,
+        canDrop: ({ source }) => !isColumnDragData(source.data),
         getData: () => ({ groupId, subGroupId: sub_group_id, columnId: `${groupId}__${sub_group_id}`, type: "COLUMN" }),
         onDragEnter: (payload) => {
           const source = getSourceFromDropPayload(payload);

@@ -14,13 +14,14 @@ export const orderStateGroups = (unorderedStateGroups: IStateResponse | undefine
   return Object.assign({ backlog: [], unstarted: [], started: [], completed: [], cancelled: [] }, unorderedStateGroups);
 };
 
+// GPI: board columns are ordered freely by their position (sequence), not by state group,
+// so a column can be dragged anywhere on the board. Group only breaks ties.
 export const sortStates = (states: IState[]) => {
   if (!states || states.length === 0) return;
 
+  // oxlint-disable-next-line unicorn/no-array-sort -- sorts in place, as upstream did; callers rely on it
   return states.sort((stateA, stateB) => {
-    if (stateA.group === stateB.group) {
-      return stateA.sequence - stateB.sequence;
-    }
+    if (stateA.sequence !== stateB.sequence) return stateA.sequence - stateB.sequence;
     return Object.keys(STATE_GROUPS).indexOf(stateA.group) - Object.keys(STATE_GROUPS).indexOf(stateB.group);
   });
 };

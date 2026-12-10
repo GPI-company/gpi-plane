@@ -12,6 +12,8 @@ export const NAMESPACES = [
   "cycle",
   "editor",
   "empty-state",
+  // GPI customizations (board column management, project statistics)
+  "gpi",
   "home",
   "inbox",
   "integration",

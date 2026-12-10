@@ -30,6 +30,12 @@ import { useIssueStoreType } from "@/hooks/use-issue-layout-store";
 // types
 // parent components
 import { useWorkFlowFDragNDrop } from "@/components/workflow";
+// GPI: column management on the board
+import { AddBoardColumn } from "@/components/gpi/board-columns/add-column";
+import { DraggableBoardColumn } from "@/components/gpi/board-columns/draggable-column";
+import { useCanManageBoardColumns } from "@/components/gpi/board-columns/use-board-columns";
+import { useProjectState } from "@/hooks/store/use-project-state";
+import { useParams } from "next/navigation";
 import type { TRenderQuickActions } from "../list/list-view-types";
 import type { GroupDropLocation } from "../utils";
 import { getGroupByColumns, isWorkspaceLevel, getApproximateCardHeight } from "../utils";
@@ -114,6 +120,11 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
   const isDragDisabled = !issueKanBanView?.getCanUserDragDrop(group_by, sub_group_by);
 
   const { getIsWorkflowWorkItemCreationDisabled } = useWorkFlowFDragNDrop(group_by, sub_group_by);
+  // GPI: project admins manage columns (states) right on the board
+  const canManageColumns = useCanManageBoardColumns(group_by, sub_group_by);
+  const { getStateById } = useProjectState();
+  const { projectId: routeProjectId } = useParams();
+  const boardProjectId = routeProjectId?.toString();
 
   const list = getGroupByColumns({
     groupBy: group_by as GroupByColumnTypes,
@@ -186,6 +197,7 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
               collapsedGroups={collapsedGroups}
               handleCollapsedGroups={handleCollapsedGroups}
               isEpic={isEpic}
+              boardColumnState={canManageColumns ? getStateById(subList.id) : undefined}
             />
           );
 
@@ -214,66 +226,84 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
               </div>
             );
 
-          return (
-            <div
-              key={subList.id}
-              className={cn("group relative flex flex-shrink-0 flex-col", {
-                "w-[336px]": groupByVisibilityToggle.showIssues,
-                "rounded-lg bg-layer-1 p-2": sub_group_by === null,
-                "bg-layer-1 px-2 pt-1 pb-2": !!sub_group_by,
-                "rounded-b-lg": !!sub_group_by && isLastSubGroup,
-              })}
+          const columnClassName = cn("group relative flex flex-shrink-0 flex-col", {
+            "w-[336px]": groupByVisibilityToggle.showIssues,
+            "rounded-lg bg-layer-1 p-2": sub_group_by === null,
+            "bg-layer-1 px-2 pt-1 pb-2": !!sub_group_by,
+            "rounded-b-lg": !!sub_group_by && isLastSubGroup,
+          });
+
+          const columnBody = groupByVisibilityToggle.showIssues && (
+            <RenderIfVisible
+              verticalOffset={100}
+              horizontalOffset={100}
+              root={scrollableContainerRef}
+              classNames="h-full min-h-[120px]"
+              defaultHeight={`${groupHeight}px`}
+              placeholderChildren={
+                <KanbanColumnLoader
+                  ignoreHeader
+                  cardHeight={approximateCardHeight}
+                  cardsInColumn={issueLength !== undefined && issueLength < 3 ? issueLength : 3}
+                  shouldAnimate={false}
+                />
+              }
+              defaultValue={groupIndex < 5 && subGroupIndex < 2}
+              useIdleTime
             >
+              <KanbanGroup
+                groupId={subList.id}
+                issuesMap={issuesMap}
+                groupedIssueIds={groupedIssueIds}
+                displayProperties={displayProperties}
+                sub_group_by={sub_group_by}
+                group_by={group_by}
+                orderBy={orderBy}
+                sub_group_id={sub_group_id}
+                isDragDisabled={isDragDisabled}
+                isDropDisabled={!!subList.isDropDisabled || !!isDropDisabled}
+                dropErrorMessage={subList.dropErrorMessage ?? dropErrorMessage}
+                updateIssue={updateIssue}
+                quickActions={quickActions}
+                enableQuickIssueCreate={enableQuickIssueCreate}
+                quickAddCallback={quickAddCallback}
+                disableIssueCreation={disableIssueCreation}
+                canEditProperties={canEditProperties}
+                scrollableContainerRef={scrollableContainerRef}
+                loadMoreIssues={loadMoreIssues}
+                handleOnDrop={handleOnDrop}
+                isEpic={isEpic}
+              />
+            </RenderIfVisible>
+          );
+
+          // GPI: admins drag columns by their header
+          if (canManageColumns && sub_group_by === null && boardProjectId)
+            return (
+              <DraggableBoardColumn
+                key={subList.id}
+                stateId={subList.id}
+                projectId={boardProjectId}
+                enabled
+                className={columnClassName}
+                header={groupHeaderCard}
+              >
+                {columnBody}
+              </DraggableBoardColumn>
+            );
+
+          return (
+            <div key={subList.id} className={columnClassName}>
               {sub_group_by === null && (
                 <div className="sticky top-0 z-[2] w-full flex-shrink-0 bg-layer-1 px-1 py-1.5">{groupHeaderCard}</div>
               )}
 
-              {groupByVisibilityToggle.showIssues && (
-                <RenderIfVisible
-                  verticalOffset={100}
-                  horizontalOffset={100}
-                  root={scrollableContainerRef}
-                  classNames="h-full min-h-[120px]"
-                  defaultHeight={`${groupHeight}px`}
-                  placeholderChildren={
-                    <KanbanColumnLoader
-                      ignoreHeader
-                      cardHeight={approximateCardHeight}
-                      cardsInColumn={issueLength !== undefined && issueLength < 3 ? issueLength : 3}
-                      shouldAnimate={false}
-                    />
-                  }
-                  defaultValue={groupIndex < 5 && subGroupIndex < 2}
-                  useIdleTime
-                >
-                  <KanbanGroup
-                    groupId={subList.id}
-                    issuesMap={issuesMap}
-                    groupedIssueIds={groupedIssueIds}
-                    displayProperties={displayProperties}
-                    sub_group_by={sub_group_by}
-                    group_by={group_by}
-                    orderBy={orderBy}
-                    sub_group_id={sub_group_id}
-                    isDragDisabled={isDragDisabled}
-                    isDropDisabled={!!subList.isDropDisabled || !!isDropDisabled}
-                    dropErrorMessage={subList.dropErrorMessage ?? dropErrorMessage}
-                    updateIssue={updateIssue}
-                    quickActions={quickActions}
-                    enableQuickIssueCreate={enableQuickIssueCreate}
-                    quickAddCallback={quickAddCallback}
-                    disableIssueCreation={disableIssueCreation}
-                    canEditProperties={canEditProperties}
-                    scrollableContainerRef={scrollableContainerRef}
-                    loadMoreIssues={loadMoreIssues}
-                    handleOnDrop={handleOnDrop}
-                    isEpic={isEpic}
-                  />
-                </RenderIfVisible>
-              )}
+              {columnBody}
             </div>
           );
         })}
+      {/* GPI: add a column at the end of the board */}
+      {canManageColumns && boardProjectId && <AddBoardColumn projectId={boardProjectId} />}
     </ContentWrapper>
   );
 });

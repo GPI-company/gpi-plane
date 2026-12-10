@@ -7,6 +7,8 @@
 import { useEffect, useRef, useState } from "react";
 import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
 import { dropTargetForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
+// GPI: board column drags are not issue drops
+import { isColumnDragData } from "@/components/gpi/board-columns/helpers";
 import { observer } from "mobx-react";
 // hooks
 import { useKanbanView } from "@/hooks/store/use-kanban-view";
@@ -33,6 +35,7 @@ export const KanbanDeleteDropZone = observer(function KanbanDeleteDropZone({ onR
     return combine(
       dropTargetForElements({
         element,
+        canDrop: ({ source }) => !isColumnDragData(source.data),
         getData: () => ({ columnId: "issue-trash-box", groupId: "issue-trash-box", type: "DELETE" }),
         onDragEnter: () => setIsDragOverDelete(true),
         onDragLeave: () => setIsDragOverDelete(false),

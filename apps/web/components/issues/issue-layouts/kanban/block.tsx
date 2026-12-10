@@ -8,6 +8,8 @@ import type { MutableRefObject } from "react";
 import { useEffect, useRef, useState } from "react";
 import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
 import { draggable, dropTargetForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
+// GPI: board column drags are not issue drops
+import { isColumnDragData } from "@/components/gpi/board-columns/helpers";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 // plane helpers
@@ -223,7 +225,7 @@ export const KanbanIssueBlock = observer(function KanbanIssueBlock(props: IssueB
       }),
       dropTargetForElements({
         element,
-        canDrop: ({ source }) => source?.data?.id !== issue?.id && canDropOverIssue,
+        canDrop: ({ source }) => !isColumnDragData(source.data) && source?.data?.id !== issue?.id && canDropOverIssue,
         getData: () => ({ id: issue?.id, type: "ISSUE" }),
         onDragEnter: () => {
           setIsDraggingOverBlock(true);

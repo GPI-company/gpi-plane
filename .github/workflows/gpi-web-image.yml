@@ -1,0 +1,65 @@
+# GPI: собирает образ web с доработками GPI и публикует его в ghcr.io/gpi-company/gpi-plane-web.
+# Сервер забирает его сам: gpi-deploy/update.sh. Доступа к серверу у GitHub нет.
+name: GPI web image
+
+on:
+  push:
+    branches: [gpi]
+    paths-ignore:
+      - "gpi-deploy/**"
+      - "**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: gpi-web-image
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/gpi-company/gpi-plane-web
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Тесты логики GPI
+        run: node --test apps/web/components/gpi/logic.test.mts
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=raw,value=latest
+            type=sha,prefix=sha-
+          labels: |
+            org.opencontainers.image.title=gpi-plane-web
+            org.opencontainers.image.description=Plane web с доработками GPI
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/web/Dockerfile.gpi
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

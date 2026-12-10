@@ -1,0 +1,113 @@
+# GPI: настройки Plane поверх официального docker-compose.yml (он лежит рядом и не меняется).
+# Docker Compose подхватывает этот файл автоматически.
+#
+# 1) web — наш образ с доработками (управление колонками с доски, статистика проекта).
+#    Собирается GitHub Actions из этого репозитория (.github/workflows/gpi-web-image.yml)
+#    и публикуется в ghcr.io/gpi-company/gpi-plane-web. Тег задаётся GPI_WEB_TAG в .env.
+#
+# 2) Лимиты памяти. Замеры (простой): web/admin/proxy ~20 МБ, space ~120, live ~170, api ~180,
+#    beat ~150, worker ~250 (2 процесса), db ~80, mq ~160, minio ~95, redis ~5.
+#    Если контейнер упирается в лимит, Docker его перезапускает: смотреть `docker stats`.
+#
+# 3) Порты: на хосте публикуется только proxy, и только на 127.0.0.1:LISTEN_HTTP_PORT.
+#    Наружу Plane выводит nginx сервера (он же делает HTTPS), см. nginx/plane.conf.template.
+#    Остальные сервисы доступны только во внутренней сети compose.
+
+# Имя проекта: все контейнеры, сети и тома с префиксом gpi-plane-, команды compose трогают только их.
+name: gpi-plane
+
+services:
+  web:
+    image: ghcr.io/gpi-company/gpi-plane-web:${GPI_WEB_TAG:-latest}
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  admin:
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  space:
+    deploy:
+      resources:
+        limits:
+          memory: 384M
+
+  live:
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # !override заменяет список портов из docker-compose.yml: 443 не публикуется, 80 — только на 127.0.0.1.
+  proxy:
+    ports: !override
+      - "127.0.0.1:${LISTEN_HTTP_PORT:-8090}:80"
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  api:
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+
+  # Celery по умолчанию запускает по процессу на каждое ядро CPU (на 16 ядрах ~1,2 ГБ).
+  # Для ~11 пользователей хватает 2 процессов (WORKER_CONCURRENCY в .env).
+  worker:
+    command:
+      - /bin/bash
+      - -c
+      - >-
+        python manage.py wait_for_db &&
+        python manage.py wait_for_migrations &&
+        exec celery -A plane worker -l info --concurrency=${WORKER_CONCURRENCY:-2}
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+
+  beat-worker:
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  migrator:
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+
+  plane-db:
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+
+  plane-redis:
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  # RabbitMQ не видит лимит контейнера и считает порог памяти от всей памяти сервера.
+  # Сообщаем ему лимит (768 МБ в байтах): тогда он притормаживает очередь на ~40% (~300 МБ), а не падает.
+  plane-mq:
+    environment:
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "-rabbit total_memory_available_override_value 805306368"
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+
+  plane-minio:
+    deploy:
+      resources:
+        limits:
+          memory: 512M

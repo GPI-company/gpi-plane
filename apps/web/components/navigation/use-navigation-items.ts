@@ -8,6 +8,7 @@ import { useMemo, useCallback } from "react";
 // plane imports
 import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import {
+  AnalyticsOutline,
   CyclesOutline,
   IntakeOutline,
   ModuleOutline,
@@ -99,6 +100,17 @@ export const useNavigationItems = ({
         access: [EUserPermissions.ADMIN, EUserPermissions.MEMBER, EUserPermissions.GUEST],
         shouldRender: !!project?.inbox_view,
         sortOrder: 6,
+      },
+      // GPI: project (board) statistics, project admins only
+      {
+        i18n_key: "gpi.stats.nav",
+        key: "statistics",
+        name: "Statistics",
+        href: `/${workspaceSlug}/projects/${projectId}/statistics`,
+        icon: AnalyticsOutline,
+        access: [EUserPermissions.ADMIN],
+        shouldRender: true,
+        sortOrder: 7,
       },
     ],
     [project]

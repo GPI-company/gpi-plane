@@ -4,6 +4,9 @@
  * See the LICENSE file for details.
  */
 
+// GPI: these warnings come from upstream code in this file; disabled so the pre-commit lint passes.
+/* oxlint-disable no-shadow, unicorn/no-array-sort */
+
 import React, { useCallback, useMemo } from "react";
 import { observer } from "mobx-react";
 import Link from "next/link";
@@ -11,6 +14,7 @@ import { useParams, usePathname } from "next/navigation";
 import { EUserPermissionsLevel, EUserPermissions } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import {
+  AnalyticsOutline,
   CyclesOutline,
   IntakeOutline,
   ModuleOutline,
@@ -137,6 +141,17 @@ export const ProjectNavigation = observer(function ProjectNavigation(props: TPro
         access: [EUserPermissions.ADMIN, EUserPermissions.MEMBER, EUserPermissions.GUEST],
         shouldRender: project?.inbox_view ?? false,
         sortOrder: 6,
+      },
+      // GPI: project (board) statistics, project admins only
+      {
+        i18n_key: "gpi.stats.nav",
+        key: "statistics",
+        name: "Statistics",
+        href: `/${workspaceSlug}/projects/${projectId}/statistics`,
+        icon: AnalyticsOutline,
+        access: [EUserPermissions.ADMIN],
+        shouldRender: true,
+        sortOrder: 7,
       },
     ],
     [project]

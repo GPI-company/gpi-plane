@@ -1,0 +1,58 @@
+# syntax=docker/dockerfile:1.7
+# GPI: web frontend with GPI customizations.
+# Builds apps/web exactly like Dockerfile.web (stages 1-2), then swaps the built client into the
+# official plane-frontend image of the same release, so the web server and its config stay upstream.
+#
+# Built by GitHub Actions (.github/workflows/gpi-web-image.yml) into ghcr.io/gpi-company/gpi-plane-web.
+# Local build from the repo root:
+#   docker build -f apps/web/Dockerfile.gpi -t gpi/plane-frontend:v1.5.1-gpi1 .
+
+ARG PLANE_RELEASE=v1.5.1
+
+FROM node:22-alpine AS base
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PNPM_HOME/bin:$PATH"
+RUN corepack enable
+
+# STAGE 1: prune the monorepo to what web needs
+FROM base AS builder
+RUN apk add --no-cache libc6-compat
+WORKDIR /app
+ARG TURBO_VERSION=2.10.11
+RUN corepack enable pnpm && pnpm add -g turbo@${TURBO_VERSION}
+COPY . .
+# packages/i18n/locales is a git symlink to src/locales. A Windows checkout (core.symlinks=false) turns it
+# into a plain text file, and the build then silently ships without translations. Recreate it.
+RUN rm -rf packages/i18n/locales && ln -s src/locales packages/i18n/locales
+RUN turbo prune --scope=web --docker
+
+# STAGE 2: install dependencies and build
+FROM base AS installer
+RUN apk add --no-cache libc6-compat
+WORKDIR /app
+COPY .gitignore .gitignore
+COPY --from=builder /app/out/json/ .
+COPY --from=builder /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
+RUN corepack enable pnpm
+COPY --from=builder /app/out/full/ .
+COPY turbo.json turbo.json
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store pnpm fetch --store-dir=/pnpm/store
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store CI=true pnpm install --offline --frozen-lockfile --store-dir=/pnpm/store
+
+ENV VITE_API_BASE_URL=""
+ENV VITE_ADMIN_BASE_URL=""
+ENV VITE_ADMIN_BASE_PATH="/god-mode"
+ENV VITE_LIVE_BASE_URL=""
+ENV VITE_LIVE_BASE_PATH="/live"
+ENV VITE_SPACE_BASE_URL=""
+ENV VITE_SPACE_BASE_PATH="/spaces"
+ENV VITE_WEB_BASE_URL=""
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV TURBO_TELEMETRY_DISABLED=1
+
+RUN pnpm turbo run build --filter=web
+
+# STAGE 3: official frontend image with our build
+FROM makeplane/plane-frontend:${PLANE_RELEASE} AS production
+RUN rm -rf /usr/share/caddy/html && mkdir -p /usr/share/caddy/html
+COPY --from=installer /app/apps/web/build/client /usr/share/caddy/html

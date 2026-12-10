@@ -1,0 +1,49 @@
+{
+  "gpi": {
+    "board": {
+      "add_column": "Add column",
+      "column_name_placeholder": "Column name",
+      "column_menu": "Column actions",
+      "rename": "Rename",
+      "mark_done": "Tasks here are done",
+      "make_default": "Make default column",
+      "default_column": "Default column: new tasks land here",
+      "delete": "Delete column",
+      "drag_column": "Drag to move the column",
+      "delete_title": "Delete column",
+      "delete_confirm": "Delete column \"{name}\"?",
+      "delete_move_to": "It has {count} task(s). Move them to:",
+      "delete_moving": "Moving tasks: {done} / {total}",
+      "delete_default_blocked": "This is the default column. Make another column the default first.",
+      "error_name_taken": "A column with this name already exists.",
+      "error_generic": "Something went wrong. Please try again.",
+      "column_created": "Column added",
+      "column_deleted": "Column deleted"
+    },
+    "stats": {
+      "nav": "Statistics",
+      "title": "Statistics",
+      "page_title": "{project} - Statistics",
+      "no_access": "Only project admins can view statistics.",
+      "loading": "Loading statistics…",
+      "error": "Could not load statistics.",
+      "total": "Total tasks",
+      "done": "Done",
+      "open": "Not done",
+      "overdue": "Overdue",
+      "by_column": "Tasks by column",
+      "by_member": "Tasks by member",
+      "member": "Member",
+      "unassigned": "Unassigned",
+      "overdue_list": "Overdue tasks",
+      "no_overdue": "No overdue tasks.",
+      "no_tasks": "There are no tasks in this project yet.",
+      "task": "Task",
+      "column": "Column",
+      "assignees": "Assignees",
+      "due": "Due date",
+      "days_overdue": "Days overdue",
+      "done_column_hint": "A task counts as done when it is in a column marked \"Tasks here are done\"."
+    }
+  }
+}
