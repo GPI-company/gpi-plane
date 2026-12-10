@@ -54,5 +54,7 @@ RUN pnpm turbo run build --filter=web
 
 # STAGE 3: official frontend image with our build
 FROM makeplane/plane-frontend:${PLANE_RELEASE} AS production
+# GPI Caddyfile: higher per-IP rate limit and long-lived cache for hashed /assets/ files.
+COPY apps/web/caddy/Caddyfile /etc/caddy/Caddyfile
 RUN rm -rf /usr/share/caddy/html && mkdir -p /usr/share/caddy/html
 COPY --from=installer /app/apps/web/build/client /usr/share/caddy/html
