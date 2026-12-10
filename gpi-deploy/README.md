@@ -26,8 +26,8 @@ GitHub не имеет доступа к серверу: сервер сам с�
 
 | Что                    | Где                                                                          |
 | ---------------------- | ---------------------------------------------------------------------------- |
-| Конфиги                | `/opt/plane/gpi-deploy` (этот каталог, git-клон ветки `gpi`)                 |
-| Секреты                | `/opt/plane/gpi-deploy/.env` (права 600, в git не попадает)                  |
+| Конфиги                | `/opt/plane/repo/gpi-deploy` (этот каталог, git-клон ветки `gpi`)            |
+| Секреты                | `/opt/plane/repo/gpi-deploy/.env` (права 600, в git не попадает)             |
 | Порт                   | только `127.0.0.1:8090` (`LISTEN_HTTP_PORT`), наружу — nginx сервера с HTTPS |
 | Контейнеры, сети, тома | проект compose `gpi-plane`, префикс `gpi-plane-`                             |
 | Память                 | лимиты на каждый контейнер в `docker-compose.override.yml`, реально ~1,1 ГБ  |
@@ -39,8 +39,8 @@ GitHub не имеет доступа к серверу: сервер сам с�
 sudo bash server-setup-root.sh plane.gpi.kz <пользователь> 8090
 
 # 2. без root: конфиги и запуск
-git clone --depth 1 --branch gpi --filter=blob:none --sparse https://github.com/GPI-company/gpi-plane.git /opt/plane
-cd /opt/plane && git sparse-checkout set gpi-deploy && cd gpi-deploy
+git clone --depth 1 --branch gpi --filter=blob:none --sparse https://github.com/GPI-company/gpi-plane.git /opt/plane/repo
+cd /opt/plane/repo && git sparse-checkout set gpi-deploy && cd gpi-deploy
 ./init-env.sh plane.gpi.kz
 ./update.sh
 ```
@@ -50,7 +50,7 @@ cd /opt/plane && git sparse-checkout set gpi-deploy && cd gpi-deploy
 ## Обновление
 
 ```bash
-cd /opt/plane/gpi-deploy && ./update.sh
+cd /opt/plane/repo/gpi-deploy && ./update.sh
 ```
 
 Откат на прошлую сборку: в `.env` указать `GPI_WEB_TAG=sha-xxxxxxx` (список тегов: GitHub → Packages → gpi-plane-web) и снова `./update.sh`.
