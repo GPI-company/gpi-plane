@@ -59,6 +59,21 @@
       "theme": "Theme",
       "sticky": "Sticky note",
       "welcome": "The project whiteboard for brainstorming. Press N or \"Sticky note\" to add a sticky note. Everything you draw is shown to your colleagues right away."
+    },
+    "page_links": {
+      "attach": "Link page",
+      "section_title": "Pages",
+      "modal_title": "Project pages",
+      "search_placeholder": "Search pages",
+      "loading": "Loading pages…",
+      "load_error": "Could not load the pages.",
+      "no_pages": "This project has no pages yet.",
+      "no_results": "No pages match your search.",
+      "locked": "Locked",
+      "archived": "Archived",
+      "save_error_title": "Could not change the links of these pages",
+      "page_tasks": "{count, plural, one {# work item} other {# work items}}",
+      "page_tasks_hint": "Work items this page is linked to"
     }
   }
 }

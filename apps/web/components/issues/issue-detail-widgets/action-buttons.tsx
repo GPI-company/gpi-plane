@@ -16,7 +16,10 @@ import {
   EntityDetailWidgetToolbarTextButton,
 } from "@plane/blocks/entity-detail";
 import { useTranslation } from "@plane/i18n";
+import { EIssueServiceType } from "@plane/types";
 import type { TIssueServiceType, TWorkItemWidgets } from "@plane/types";
+// GPI: pages linked to the task
+import { GpiTaskPagesButton } from "@/components/gpi/page-links/task-pages";
 // local imports
 import { IssueAttachmentActionButton } from "./attachments";
 import { IssueLinksActionButton } from "./links";
@@ -106,6 +109,17 @@ export function IssueDetailWidgetActionButtons(props: Props) {
                 issueServiceType={issueServiceType}
               />
             )}
+          </EntityDetailWidgetToolbarGroup>
+        )}
+        {/* GPI: link project pages to the task */}
+        {issueServiceType === EIssueServiceType.ISSUES && (
+          <EntityDetailWidgetToolbarGroup>
+            <GpiTaskPagesButton
+              workspaceSlug={workspaceSlug}
+              projectId={projectId}
+              issueId={issueId}
+              disabled={disabled}
+            />
           </EntityDetailWidgetToolbarGroup>
         )}
       </EntityDetailWidgetToolbar>

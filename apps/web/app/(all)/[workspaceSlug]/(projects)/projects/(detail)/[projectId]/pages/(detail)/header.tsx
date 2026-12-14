@@ -19,6 +19,8 @@ import { PageAccessIcon } from "@/components/common/page-access-icon";
 import { SwitcherIcon, SwitcherLabel } from "@/components/common/switcher-label";
 import { PageHeaderActions } from "@/components/pages/header/actions";
 import { PageSyncingBadge } from "@/components/pages/header/syncing-badge";
+// GPI: tasks the page is linked to
+import { GpiPageTasksControl } from "@/components/gpi/page-links/page-tasks";
 import { CommonProjectBreadcrumbs } from "@/components/breadcrumbs/common";
 import { useProjectCrumbProps } from "@/components/breadcrumbs/use-project-crumb-props";
 // hooks
@@ -111,6 +113,14 @@ export const PageDetailsHeader = observer(function PageDetailsHeader() {
       </Header.LeftItem>
       <Header.RightItem>
         <PageSyncingBadge syncStatus={page.isSyncingWithServer} />
+        {/* GPI: tasks the page is linked to */}
+        {workspaceSlug && projectId && pageId && (
+          <GpiPageTasksControl
+            workspaceSlug={workspaceSlug.toString()}
+            projectId={projectId.toString()}
+            pageId={pageId.toString()}
+          />
+        )}
         <PageHeaderActions page={page} storeType={storeType} />
       </Header.RightItem>
     </Header>

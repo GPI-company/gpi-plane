@@ -7,7 +7,10 @@
 import React from "react";
 import { observer } from "mobx-react";
 // plane imports
+import { EIssueServiceType } from "@plane/types";
 import type { TIssueServiceType, TWorkItemWidgets } from "@plane/types";
+// GPI: pages linked to the task
+import { GpiTaskPagesSection } from "@/components/gpi/page-links/task-pages";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useTimeLineRelationOptions } from "@/components/relations";
@@ -85,6 +88,15 @@ export const IssueDetailWidgetCollapsibles = observer(function IssueDetailWidget
           issueId={issueId}
           disabled={disabled}
           issueServiceType={issueServiceType}
+        />
+      )}
+      {/* GPI: pages linked to the task (the block hides itself while there are none) */}
+      {issueServiceType === EIssueServiceType.ISSUES && (
+        <GpiTaskPagesSection
+          workspaceSlug={workspaceSlug}
+          projectId={projectId}
+          issueId={issueId}
+          disabled={disabled}
         />
       )}
     </div>
