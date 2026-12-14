@@ -16,6 +16,9 @@ type Props = {
 export function SettingsDocsLink({ href }: Props) {
   const { t } = useTranslation();
 
+  // GPI: every settings "Docs" link leads to Plane's help center (docs.plane.so), so none is shown
+  if (href.includes("plane.so")) return null;
+
   return (
     <span className="ms-1 inline-flex align-middle">
       <AnchorButton variant="secondary" size="xs" href={href} external label={t("docs")} />

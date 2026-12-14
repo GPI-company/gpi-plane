@@ -5,6 +5,7 @@
  */
 
 import { useEffect } from "react";
+import { GPI_BRAND_NAME } from "@/components/gpi/branding";
 
 type PageHeadTitleProps = {
   title?: string;
@@ -16,7 +17,8 @@ export function PageHead(props: PageHeadTitleProps) {
 
   useEffect(() => {
     if (title) {
-      document.title = title ?? "Plane | Simple, extensible, open-source project management tool.";
+      // GPI: fallback was Plane's slogan; title is always set here anyway
+      document.title = title ?? GPI_BRAND_NAME;
     }
   }, [title]);
 

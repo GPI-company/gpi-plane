@@ -32,7 +32,13 @@ function LegalLink({ href, children }: { href: string; children: React.ReactNode
   );
 }
 
-export function TermsAndConditions({ authType = EAuthModes.SIGN_IN }: TermsAndConditionsProps) {
+// GPI: "you agree to our Terms of Service and Privacy Policy" is not shown: both are Plane's
+// (plane.so/legals). The original markup is kept as TermsAndConditionsHidden.
+export function TermsAndConditions(_props: TermsAndConditionsProps) {
+  return null;
+}
+
+export function TermsAndConditionsHidden({ authType = EAuthModes.SIGN_IN }: TermsAndConditionsProps) {
   return (
     <div className="flex items-center justify-center">
       <p className="text-center text-body-xs-regular whitespace-pre-line text-tertiary">

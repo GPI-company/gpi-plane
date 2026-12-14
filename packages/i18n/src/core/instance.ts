@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  * See the LICENSE file for details.
  */
+/* oxlint-disable import/no-named-as-default-member -- GPI: warnings in Plane's own code of this file, left as is; the commit hook lints whole files */
 
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
@@ -10,6 +11,8 @@ import ICU from "i18next-icu";
 import resourcesToBackend from "i18next-resources-to-backend";
 import { SUPPORTED_LANGUAGES, FALLBACK_LANGUAGE, LANGUAGE_STORAGE_KEY } from "../constants/language";
 import { NAMESPACES, DEFAULT_NAMESPACE } from "../constants/namespaces";
+// GPI: "GPI Group" in place of "Plane" in every string, see gpi-brand.ts
+import { rebrandMessages } from "./gpi-brand";
 
 import type { i18n as I18nInstance } from "i18next";
 
@@ -18,7 +21,14 @@ export const i18nInstance: I18nInstance = i18n.createInstance();
 i18nInstance
   .use(ICU)
   .use(initReactI18next)
-  .use(resourcesToBackend((language: string, namespace: string) => import(`../locales/${language}/${namespace}.json`)));
+  .use(
+    resourcesToBackend((language: string, namespace: string) =>
+      // Wrapped in { default } like the JSON module itself: the backend unwraps `default`
+      import(`../locales/${language}/${namespace}.json`).then((module: { default: unknown }) => ({
+        default: rebrandMessages(module.default),
+      }))
+    )
+  );
 
 const initialLng =
   typeof window !== "undefined" ? localStorage.getItem(LANGUAGE_STORAGE_KEY) || FALLBACK_LANGUAGE : FALLBACK_LANGUAGE;

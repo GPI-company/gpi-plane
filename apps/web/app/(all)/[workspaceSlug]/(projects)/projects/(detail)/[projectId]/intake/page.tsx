@@ -22,6 +22,8 @@ import { InboxIssueRoot } from "@/components/inbox";
 import { useProject } from "@/hooks/store/use-project";
 import { useUserPermissions } from "@/hooks/store/user";
 import { useAppRouter } from "@/hooks/use-app-router";
+// GPI: GPI Group instead of Plane as the name of the system
+import { GPI_BRAND_NAME } from "@/components/gpi/branding";
 import type { Route } from "./+types/page";
 
 function ProjectInboxPage({ params }: Route.ComponentProps) {
@@ -67,7 +69,7 @@ function ProjectInboxPage({ params }: Route.ComponentProps) {
         workspace: currentProjectDetails?.name,
       })
     : t("inbox_issue.page_label", {
-        workspace: "Plane",
+        workspace: GPI_BRAND_NAME,
       });
 
   const currentNavigationTab = navigationTab

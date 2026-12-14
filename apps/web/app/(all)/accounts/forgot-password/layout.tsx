@@ -6,9 +6,11 @@
 
 import { Outlet } from "react-router";
 import type { Route } from "./+types/layout";
+// GPI: GPI Group in the window title instead of Plane
+import { gpiPageTitle } from "@/components/gpi/branding";
 
 export default function ForgotPasswordLayout() {
   return <Outlet />;
 }
 
-export const meta: Route.MetaFunction = () => [{ title: "Forgot Password - Plane" }];
+export const meta: Route.MetaFunction = () => [{ title: gpiPageTitle("Forgot Password") }];

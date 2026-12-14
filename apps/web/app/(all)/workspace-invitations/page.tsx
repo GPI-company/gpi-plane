@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  * See the LICENSE file for details.
  */
+/* oxlint-disable promise/always-return -- GPI: warnings in Plane's own code of this file, left as is; the commit hook lints whole files */
 
 import { observer } from "mobx-react";
 import Link from "next/link";
@@ -93,7 +94,7 @@ function WorkspaceInvitationPage() {
               align="center"
               assetKey="inbox"
               title={`You have been invited to ${invitationDetail.workspace.name}`}
-              description="Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account."
+              description="Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your GPI Group account."
               actions={[
                 { label: "Accept", variant: "primary", onClick: handleAccept },
                 { label: "Ignore", variant: "secondary", onClick: handleReject },
@@ -106,7 +107,7 @@ function WorkspaceInvitationPage() {
               align="center"
               assetKey="project"
               title={`You are already a member of ${invitationDetail.workspace.name}`}
-              description="Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account."
+              description="Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your GPI Group account."
               customButton={
                 <Button
                   variant="primary"
@@ -123,7 +124,7 @@ function WorkspaceInvitationPage() {
               align="center"
               assetKey="invalid-link"
               title="This invitation link is not active anymore."
-              description="Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account."
+              description="Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your GPI Group account."
               customButton={
                 <div className="flex flex-col items-center gap-4">
                   <Button
@@ -135,20 +136,8 @@ function WorkspaceInvitationPage() {
                     render={<Link href="/" />}
                   />
                   <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-                    <AnchorButton
-                      variant="secondary"
-                      size="md"
-                      href="https://github.com/makeplane"
-                      external
-                      label="Star us on GitHub"
-                    />
-                    <AnchorButton
-                      variant="secondary"
-                      size="md"
-                      href="https://forum.plane.so"
-                      external
-                      label="Join our community of active creators"
-                    />
+                    {/* GPI: "Star us on GitHub" (github.com/makeplane) and "Join our community" (forum.plane.so)
+                        buttons removed; "Plane account" in the descriptions reads "GPI Group account" */}
                     <AnchorButton
                       variant="secondary"
                       size="md"

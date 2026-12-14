@@ -8,6 +8,8 @@ import { observer } from "mobx-react";
 import { ArchiveOutline, RefreshOutline } from "@makeplane/propel/icons";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
+// GPI: GPI Group instead of Plane as the name of the system
+import { GPI_BRAND_NAME } from "@/components/gpi/branding";
 // components
 import { IssueActivityBlockComponent } from "./";
 // ui
@@ -36,7 +38,7 @@ export const IssueArchivedAtActivity = observer(function IssueArchivedAtActivity
       }
       activityId={activityId}
       ends={ends}
-      customUserName={activity.new_value === "archive" ? "Plane" : undefined}
+      customUserName={activity.new_value === "archive" ? GPI_BRAND_NAME : undefined}
     >
       {activity.new_value === "restore" ? "restored the work item" : "archived the work item"}.
     </IssueActivityBlockComponent>

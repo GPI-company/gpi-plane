@@ -3,6 +3,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  * See the LICENSE file for details.
  */
+/* oxlint-disable no-unneeded-ternary, jsx-a11y/no-autofocus -- GPI: warnings in Plane's own code of this file, left as is; the commit hook lints whole files */
+
+// GPI: "Plane" in the texts reads "GPI Group".
 
 import { useMemo, useState } from "react";
 import { observer } from "mobx-react";
@@ -150,7 +153,7 @@ export const ProfileSetupStep = observer(function ProfileSetupStep({ handleStepC
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-10">
       {/* Header */}
-      <CommonOnboardingHeader title="Create your profile." description="This is how you will appear in Plane." />
+      <CommonOnboardingHeader title="Create your profile." description="This is how you will appear in GPI Group." />
 
       {/* Profile Picture Section */}
       <Controller

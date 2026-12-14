@@ -3,6 +3,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  * See the LICENSE file for details.
  */
+/* oxlint-disable promise/always-return -- GPI: warnings in Plane's own code of this file, left as is; the commit hook lints whole files */
+
+// GPI: "Plane" in the texts reads "GPI Group".
 
 import React, { useEffect, useState } from "react";
 import { observer } from "mobx-react";
@@ -308,7 +311,7 @@ export const InviteTeamStep = observer(function InviteTeamStep(props: Props) {
     >
       <CommonOnboardingHeader
         title="Invite your teammates"
-        description="Work in plane happens best with your team. Invite them now to use Plane to its potential."
+        description="Work in GPI Group happens best with your team. Invite them now to use GPI Group to its potential."
       />
       <div className="flex w-full flex-col gap-6">
         <div className="flex flex-col gap-3">

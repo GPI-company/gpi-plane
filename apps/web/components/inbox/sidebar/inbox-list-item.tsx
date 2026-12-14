@@ -22,6 +22,8 @@ import { useLabel } from "@/hooks/store/use-label";
 import { useMember } from "@/hooks/store/use-member";
 import { useProjectInbox } from "@/hooks/store/use-project-inbox";
 import { usePlatformOS } from "@/hooks/use-platform-os";
+// GPI: GPI Group instead of Plane as the name of the system
+import { GPI_BRAND_NAME } from "@/components/gpi/branding";
 // local imports
 import { InboxIssueStatus } from "../inbox-issue-status";
 
@@ -132,7 +134,7 @@ export const InboxIssueListItem = observer(function InboxIssueListItem(props: In
             </div>
             {/* created by */}
             {createdByDetails && createdByDetails.email?.includes("intake@plane.so") ? (
-              <Avatar alt="Plane" fallback="P" size="xs" />
+              <Avatar alt={GPI_BRAND_NAME} fallback="G" size="xs" />
             ) : createdByDetails ? (
               <ButtonAvatars showTooltip={false} userIds={createdByDetails?.id} />
             ) : null}

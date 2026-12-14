@@ -79,6 +79,9 @@
     },
     "task": {
       "attach_file": "Attach file"
+    },
+    "help": {
+      "source_code": "소스 코드"
     }
   }
 }

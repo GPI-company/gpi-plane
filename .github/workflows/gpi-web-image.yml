@@ -33,7 +33,7 @@ jobs:
           node-version: 24
 
       - name: Тесты логики GPI
-        run: node --test apps/web/components/gpi/logic.test.mts apps/web/components/gpi/whiteboard/logic.test.mts apps/web/components/gpi/page-links/logic.test.mts
+        run: node --test apps/web/components/gpi/logic.test.mts apps/web/components/gpi/whiteboard/logic.test.mts apps/web/components/gpi/page-links/logic.test.mts packages/i18n/test/gpi-brand.test.mts
 
       - uses: docker/setup-buildx-action@v3
 

@@ -3,6 +3,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  * See the LICENSE file for details.
  */
+/* oxlint-disable no-unneeded-ternary, no-unused-expressions -- GPI: warnings in Plane's own code of this file, left as is; the commit hook lints whole files */
+
+// GPI: "Plane" in the texts reads "GPI Group".
 
 import { observer } from "mobx-react";
 import { Controller, useForm } from "react-hook-form";
@@ -83,7 +86,7 @@ export const UseCaseSetupStep = observer(function UseCaseSetupStep({ handleStepC
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-10">
       {/* Header */}
-      <CommonOnboardingHeader title="What brings you to Plane?" description="Tell us your goals and team size." />
+      <CommonOnboardingHeader title="What brings you to GPI Group?" description="Tell us your goals and team size." />
 
       {/* Use Case Selection */}
       <fieldset className="flex min-w-0 flex-col gap-3">

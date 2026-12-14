@@ -13,7 +13,13 @@ type TUpgradeBadge = {
   size?: "sm" | "md";
 };
 
-export function UpgradeBadge(props: TUpgradeBadge) {
+// GPI: the "Pro" badge advertises Plane's paid plans; it is not shown. The original markup is kept
+// in UpgradeBadgeHidden so that merges from Plane stay simple.
+export function UpgradeBadge(_props: TUpgradeBadge) {
+  return null;
+}
+
+export function UpgradeBadgeHidden(props: TUpgradeBadge) {
   const { className, size = "sm" } = props;
 
   const { t } = useTranslation();

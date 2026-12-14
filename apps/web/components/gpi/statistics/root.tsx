@@ -18,6 +18,7 @@ import { useProject } from "@/hooks/store/use-project";
 import { useProjectState } from "@/hooks/store/use-project-state";
 import { useUserPermissions } from "@/hooks/store/user";
 import { IssueService } from "@/services/issue";
+import { GPI_BRAND_NAME } from "../branding";
 import type { TStatsIssue } from "../logic";
 import { computeProjectStatistics, toLocalDateKey } from "../logic";
 
@@ -89,7 +90,7 @@ export const ProjectStatisticsRoot = observer(function ProjectStatisticsRoot(pro
     [issues, states]
   );
 
-  const pageTitle = t("gpi.stats.page_title", { project: project?.name ?? "Plane" });
+  const pageTitle = t("gpi.stats.page_title", { project: project?.name ?? GPI_BRAND_NAME });
   const memberName = (memberId: string | null) =>
     memberId === null ? t("gpi.stats.unassigned") : (getUserDetails(memberId)?.display_name ?? "—");
   const stateName = (stateId: string | null) => states?.find((state) => state.id === stateId)?.name ?? "—";

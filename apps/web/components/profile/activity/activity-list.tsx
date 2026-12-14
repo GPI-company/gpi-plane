@@ -19,6 +19,8 @@ import { ActivitySettingsLoader } from "@/components/ui/loader/settings/activity
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useUser } from "@/hooks/store/user";
+// GPI: GPI Group instead of Plane as the name of the system
+import { GPI_BRAND_NAME } from "@/components/gpi/branding";
 
 type Props = {
   activity: IUserActivityResponse | undefined;
@@ -135,7 +137,7 @@ export const ActivityList = observer(function ActivityList(props: Props) {
                         <div className="min-w-0 flex-1 border-b border-subtle py-4">
                           <div className="text-body-xs-regular break-words text-secondary">
                             {activityItem.field === "archived_at" && activityItem.new_value !== "restore" ? (
-                              <span className="font-medium text-primary">Plane</span>
+                              <span className="font-medium text-primary">{GPI_BRAND_NAME}</span>
                             ) : activityItem.actor_detail.is_bot ? (
                               <span className="font-medium text-primary">
                                 {activityItem.actor_detail.first_name} Bot

@@ -4,6 +4,8 @@
  * See the LICENSE file for details.
  */
 
+// GPI: "Plane" in the texts reads "GPI Group".
+
 // plane imports
 import { CyclesOutline, ModuleOutline, PagesOutline, ViewsOutline, WorkItemsOutline } from "@makeplane/propel/icons";
 import type { ISvgIcons } from "@plane/blocks/icons";
@@ -53,7 +55,7 @@ export function TourSidebar({ step, setStep }: Props) {
       <h3 className="text-h6-medium">
         Let{"'"}s get started!
         <br />
-        Get more out of Plane.
+        Get more out of GPI Group.
       </h3>
       <div className="mt-8 space-y-5">
         {sidebarOptions.map((option) => (

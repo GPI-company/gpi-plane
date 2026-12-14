@@ -20,7 +20,13 @@ type Props = {
   selectionHelpers: TSelectionHelper;
 };
 
-export const IssueBulkOperationsRoot = observer(function IssueBulkOperationsRoot(props: Props) {
+// GPI: the bar shown on selecting work items only advertised Plane's paid plan (link to plane.so/one),
+// bulk actions are not in CE; it is not shown. The original is kept as IssueBulkOperationsRootHidden.
+export function IssueBulkOperationsRoot(_props: Props) {
+  return null;
+}
+
+export const IssueBulkOperationsRootHidden = observer(function IssueBulkOperationsRootHidden(props: Props) {
   const { className, selectionHelpers } = props;
   // translation
   const { t } = useTranslation();

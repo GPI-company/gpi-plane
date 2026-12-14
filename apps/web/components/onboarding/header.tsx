@@ -6,7 +6,6 @@
 
 import { observer } from "mobx-react";
 // plane imports
-import { PlaneLockup } from "@plane/blocks/icons";
 import { ChevronLeftOutline } from "@makeplane/propel/icons";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import type { TOnboardingStep } from "@plane/types";
@@ -15,6 +14,8 @@ import { cn } from "@plane/utils";
 // hooks
 import { useInstance } from "@/hooks/store/use-instance";
 import { useUser } from "@/hooks/store/user";
+// GPI: GPI Group logo instead of Plane's
+import { GpiLogo } from "@/components/gpi/branding";
 // local imports
 import { SwitchAccountDropdown } from "./switch-account-dropdown";
 
@@ -84,7 +85,7 @@ export const OnboardingHeader = observer(function OnboardingHeader(props: Onboar
               <ChevronLeftOutline className="size-6 text-placeholder" />
             </button>
           )}
-          <PlaneLockup height={20} width={95} className="text-primary" />
+          <GpiLogo className="h-14 w-auto" />
         </div>
         <SwitchAccountDropdown fullName={userName} />
       </div>
