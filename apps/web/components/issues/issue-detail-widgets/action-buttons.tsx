@@ -98,11 +98,11 @@ export function IssueDetailWidgetActionButtons(props: Props) {
                 workspaceSlug={workspaceSlug}
                 projectId={projectId}
                 issueId={issueId}
-                tooltip={t("common.attach")}
+                // GPI: the paperclip carries a caption, so the attach action is easy to find
                 customButton={
-                  <EntityDetailWidgetToolbarIconButton
+                  <EntityDetailWidgetToolbarTextButton
                     icon={<AttachOutline className="size-3.5 shrink-0" />}
-                    aria-label={t("common.attach")}
+                    label={t("gpi.task.attach_file")}
                   />
                 }
                 disabled={disabled}

@@ -73,7 +73,12 @@
       "archived": "Archived",
       "save_error_title": "Could not change the links of these pages",
       "page_tasks": "{count, plural, one {# work item} other {# work items}}",
-      "page_tasks_hint": "Work items this page is linked to"
+      "page_tasks_hint": "Work items this page is linked to",
+      "unlink": "Unlink page",
+      "locked_hint": "The page is locked. Unlock it to unlink it."
+    },
+    "task": {
+      "attach_file": "Attach file"
     }
   }
 }
