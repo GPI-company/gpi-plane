@@ -24,6 +24,12 @@
 	# Without this every reload re-requested hundreds of files (304) and ate into the rate limit.
 	header /assets/* Cache-Control "public, max-age=31536000, immutable"
 
+	# GPI: everything else (index.html first of all) is revalidated on every load (a cheap 304).
+	# Without it browsers kept the old index.html for hours after a deploy, and it pointed at /assets/ files
+	# the new image no longer has.
+	@notAssets not path /assets/*
+	header @notAssets Cache-Control "no-cache"
+
 	# Security headers (HSTS is set at the TLS terminator)
 	header {
 		X-Frame-Options "DENY"

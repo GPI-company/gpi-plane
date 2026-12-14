@@ -20,6 +20,13 @@ export const extendedRoutes: RouteConfigEntry[] = [
               "./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/statistics/page.tsx"
             ),
           ]),
+          // Project whiteboard
+          layout("./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/whiteboard/layout.tsx", [
+            route(
+              ":workspaceSlug/projects/:projectId/whiteboard",
+              "./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/whiteboard/page.tsx"
+            ),
+          ]),
         ]),
       ]),
     ]),

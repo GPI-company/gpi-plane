@@ -4,6 +4,9 @@
  * See the LICENSE file for details.
  */
 
+// GPI: these warnings come from upstream code in this file; disabled so the pre-commit lint passes.
+/* oxlint-disable no-shadow */
+
 import { useCallback, useEffect, useMemo } from "react";
 import { observer } from "mobx-react";
 import Link from "next/link";
@@ -31,6 +34,8 @@ import { EPageStoreType, usePage, usePageStore } from "@/hooks/store";
 import { WorkspaceService } from "@/services/workspace.service";
 // services
 import { ProjectPageService, ProjectPageVersionService } from "@/services/page";
+// GPI: project whiteboard pages open as the whiteboard
+import { isWhiteboardPage } from "@/components/gpi/whiteboard/logic";
 import type { Route } from "./+types/page";
 const workspaceService = new WorkspaceService();
 const projectPageService = new ProjectPageService();
@@ -65,7 +70,7 @@ function PageDetailsPage({ params }: Route.ComponentProps) {
   // editor config
   const { getEditorFileHandlers } = useEditorConfig();
   // fetch page details
-  const { error: pageDetailsError } = useSWR(
+  const { data: fetchedPage, error: pageDetailsError } = useSWR(
     `PAGE_DETAILS_${pageId}`,
     () => fetchPageDetails(workspaceSlug, projectId, pageId),
     {
@@ -143,6 +148,11 @@ function PageDetailsPage({ params }: Route.ComponentProps) {
     }),
     [projectId, workspaceSlug]
   );
+
+  // GPI: the project whiteboard is a hidden page (e.g. reached from recent pages): open the whiteboard instead
+  useEffect(() => {
+    if (isWhiteboardPage(fetchedPage)) router.replace(`/${workspaceSlug}/projects/${projectId}/whiteboard`);
+  }, [fetchedPage, projectId, router, workspaceSlug]);
 
   useEffect(() => {
     if (page?.deleted_at && page?.id) {

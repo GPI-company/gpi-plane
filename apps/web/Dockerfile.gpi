@@ -51,6 +51,10 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV TURBO_TELEMETRY_DISABLED=1
 
 RUN pnpm turbo run build --filter=web
+# Fonts of the project whiteboard (Excalidraw), served by us instead of a public CDN.
+# components/gpi/whiteboard/canvas.tsx points window.EXCALIDRAW_ASSET_PATH here.
+RUN mkdir -p apps/web/build/client/excalidraw-assets \
+  && cp -rL apps/web/node_modules/@excalidraw/excalidraw/dist/prod/fonts apps/web/build/client/excalidraw-assets/
 
 # STAGE 3: official frontend image with our build
 FROM makeplane/plane-frontend:${PLANE_RELEASE} AS production

@@ -44,6 +44,21 @@
       "due": "Due date",
       "days_overdue": "Days overdue",
       "done_column_hint": "A task counts as done when it is in a column marked \"Tasks here are done\"."
+    },
+    "whiteboard": {
+      "nav": "Whiteboard",
+      "title": "Whiteboard",
+      "page_title": "{project} - Whiteboard",
+      "loading": "Opening the whiteboard…",
+      "error": "Could not open the whiteboard. Reload the page.",
+      "not_created": "This project has no whiteboard yet. It is created by the first project member who opens this section.",
+      "offline": "No connection to the server. Keep this tab open: your changes will be sent when the connection is back.",
+      "image_error": "Could not upload the image to the whiteboard.",
+      "page_name": "Project whiteboard",
+      "show_grid": "Show grid",
+      "theme": "Theme",
+      "sticky": "Sticky note",
+      "welcome": "The project whiteboard for brainstorming. Press N or \"Sticky note\" to add a sticky note. Everything you draw is shown to your colleagues right away."
     }
   }
 }

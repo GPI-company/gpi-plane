@@ -17,6 +17,8 @@ import { filterPagesByPageType, getPageName, orderPages, shouldFilterPage } from
 // plane web store
 // services
 import { ProjectPageService } from "@/services/page";
+// GPI: project whiteboard pages are kept out of the pages list
+import { isWhiteboardPage } from "@/components/gpi/whiteboard/logic";
 // store
 import type { CoreRootStore } from "../root.store";
 import type { TProjectPage } from "./project-page";
@@ -218,7 +220,8 @@ export class ProjectPageStore implements IProjectPageStore {
       const pages = await this.service.fetchAll(workspaceSlug, projectId);
       runInAction(() => {
         for (const page of pages) {
-          if (page?.id) {
+          // GPI: the project whiteboard is a hidden page, opened from its own section
+          if (page?.id && !isWhiteboardPage(page)) {
             const existingPage = this.getPageById(page.id);
             if (existingPage) {
               // If page already exists, update all fields except name
@@ -266,7 +269,8 @@ export class ProjectPageStore implements IProjectPageStore {
       const page = await this.service.fetchById(workspaceSlug, projectId, pageId, trackVisit ?? true);
 
       runInAction(() => {
-        if (page?.id) {
+        // GPI: the project whiteboard is a hidden page; its page route redirects to the whiteboard
+        if (page?.id && !isWhiteboardPage(page)) {
           const pageInstance = this.getPageById(page.id);
           if (pageInstance) {
             pageInstance.mutateProperties(page, false);

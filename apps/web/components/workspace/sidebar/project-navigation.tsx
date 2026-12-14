@@ -19,6 +19,7 @@ import {
   IntakeOutline,
   ModuleOutline,
   PagesOutline,
+  PenToolOutline,
   ViewsOutline,
   WorkItemsOutline,
 } from "@makeplane/propel/icons";
@@ -152,6 +153,17 @@ export const ProjectNavigation = observer(function ProjectNavigation(props: TPro
         access: [EUserPermissions.ADMIN],
         shouldRender: true,
         sortOrder: 7,
+      },
+      // GPI: project whiteboard (Excalidraw), one per project, for project members
+      {
+        i18n_key: "gpi.whiteboard.nav",
+        key: "whiteboard",
+        name: "Whiteboard",
+        href: `/${workspaceSlug}/projects/${projectId}/whiteboard`,
+        icon: PenToolOutline,
+        access: [EUserPermissions.ADMIN, EUserPermissions.MEMBER],
+        shouldRender: true,
+        sortOrder: 8,
       },
     ],
     [project]
